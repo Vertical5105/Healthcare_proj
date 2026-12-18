@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import './MainSideBar.css'
 
 const treatmentItems = [
-  { label: 'Каталог всех услуг', to: '/services' },
-  { label: 'Офтальмология', to: '/services' },
-  { label: 'Терапия и кардиология', to: '/services' },
-  { label: 'Неврология и УЗИ', to: '/services' },
-  { label: 'Детская педиатрия', to: '/services' },
+  { label: 'Каталог всех услуг', category: 'Все направления' },
+  { label: 'Офтальмология', category: 'Офтальмология' },
+  { label: 'Терапия', category: 'Терапия' },
+  { label: 'Кардиология', category: 'Кардиология' },
+  { label: 'Неврология', category: 'Неврология' },
+  { label: 'УЗИ', category: 'УЗИ' },
+  { label: 'Педиатрия', category: 'Педиатрия' },
 ]
 
 export const MainSideBar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const dropdownRef = useRef(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -66,12 +69,18 @@ export const MainSideBar = () => {
               <ul className="main-nav__dropdown">
                 {treatmentItems.map((item) => (
                   <li key={item.label}>
-                    <Link
-                      to={item.to}
-                      onClick={() => setIsDropdownOpen(false)}
+                    <button
+                      type="button"
+                      className="main-nav__dropdown-btn"
+                      onClick={() => {
+                        setIsDropdownOpen(false)
+                        navigate('/services', {
+                          state: { category: item.category },
+                        })
+                      }}
                     >
                       {item.label}
-                    </Link>
+                    </button>
                   </li>
                 ))}
               </ul>

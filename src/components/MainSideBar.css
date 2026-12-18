@@ -72,16 +72,23 @@
   z-index: 40;
 }
 
-.main-nav__dropdown a {
+.main-nav__dropdown a,
+.main-nav__dropdown-btn {
   display: block;
+  width: 100%;
   padding: 9px 18px;
+  border: 0;
+  background: transparent;
+  text-align: left;
   font-size: 14px;
   color: #334155;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease;
 }
 
-.main-nav__dropdown a:hover {
+.main-nav__dropdown a:hover,
+.main-nav__dropdown-btn:hover {
   background: #f0f9ff;
   color: #0c669c;
 }

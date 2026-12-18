@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { servicesData } from './servicesData'
 import './ServicesPage.css'
 
@@ -14,8 +14,17 @@ const categories = [
 ]
 
 export const ServicesPage = () => {
+  const location = useLocation()
   const [query, setQuery] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('Все направления')
+  const [selectedCategory, setSelectedCategory] = useState(
+    () => location.state?.category || 'Все направления',
+  )
+
+  useEffect(() => {
+    if (location.state?.category) {
+      setSelectedCategory(location.state.category)
+    }
+  }, [location.key, location.state])
 
   const filteredServices = servicesData.filter((item) => {
     const matchesCategory =
