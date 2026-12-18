@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './Footer.css'
 
 export const Footer = () => {
@@ -6,15 +7,15 @@ export const Footer = () => {
       <div className="footer-main">
         <div className="footer-container footer-grid">
           <div className="footer-brand">
-            <a href="#" className="footer-logo">
+            <Link to="/" className="footer-logo">
               HEALTHCARE
-            </a>
+            </Link>
           </div>
 
           <nav className="footer-nav" aria-label="Навигация в подвале">
-            <a href="#">Главная</a>
-            <a href="#about">О клинике</a>
-            <a href="#doctors">Специалисты</a>
+            <Link to="/">Главная</Link>
+            <Link to="/about">О клинике</Link>
+            <Link to="/doctors">Специалисты</Link>
           </nav>
 
           <div className="footer-address">

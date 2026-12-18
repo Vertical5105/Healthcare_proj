@@ -44,6 +44,7 @@
 }
 
 .main-nav__link:hover,
+.main-nav__link.active,
 .main-nav__link[aria-expanded='true'] {
   color: #0c669c;
 }

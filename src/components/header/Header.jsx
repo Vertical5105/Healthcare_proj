@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { AppointmentForm } from '../appointment/AppointmentForm'
+import '../appointment/AppointmentSection.css'
 import './Header.css'
 
 const searchableItems = [
-  { label: 'Запись на прием врача', href: '#cards-section-title' },
-  { label: 'Выбор услуг клиники', href: '#cards-section-title' },
-  { label: 'Диагностика зрения', href: '#cards-section-title' },
-  { label: 'Результаты анализов', href: '#cards-section-title' },
-  { label: 'Биометрия и лечение', href: '#cards-section-title' },
-  { label: 'Врачи высшей категории', href: '#cards-section-title' },
+  { label: 'Запись на прием врача', to: '/appointment' },
+  { label: 'Выбор услуг клиники', to: '/services' },
+  { label: 'Диагностика зрения', to: '/services' },
+  { label: 'Приём офтальмолога', to: '/services' },
+  { label: 'Наши врачи', to: '/doctors' },
+  { label: 'О клинике', to: '/about' },
 ]
 
 export const Header = () => {
@@ -15,6 +18,7 @@ export const Header = () => {
   const [searchQuery, setSearchQuery] = useState('')
   const [activeModal, setActiveModal] = useState(null) // 'appointment' | 'callback' | 'account' | null
   const [submitted, setSubmitted] = useState(false)
+  const [forgotPassword, setForgotPassword] = useState(false)
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -29,6 +33,7 @@ export const Header = () => {
 
   const openModal = (type) => {
     setSubmitted(false)
+    setForgotPassword(false)
     setActiveModal(type)
   }
 
@@ -71,9 +76,9 @@ export const Header = () => {
 
       <div className="lower-header">
         <div className="header-container lower-header__inner">
-          <a href="#" className="header-logo">
+          <Link to="/" className="header-logo">
             HEALTHCARE
-          </a>
+          </Link>
 
           <div className="lower-header__right">
             <span className="header-hours">Ежедневно &nbsp;09:00 – 21:00</span>
@@ -167,14 +172,14 @@ export const Header = () => {
             </form>
             <div className="header-search-results">
               {filteredItems.map((item) => (
-                <a
+                <Link
                   key={item.label}
-                  href={item.href}
+                  to={item.to}
                   className="header-search-tag"
                   onClick={() => setIsSearchOpen(false)}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -190,7 +195,13 @@ export const Header = () => {
             if (event.target === event.currentTarget) setActiveModal(null)
           }}
         >
-          <div className="header-modal">
+          <div
+            className={`header-modal ${
+              activeModal === 'account' ? 'header-modal--login' : ''
+            } ${
+              activeModal === 'appointment' ? 'header-modal--appointment' : ''
+            }`}
+          >
             <button
               type="button"
               className="header-modal__close"
@@ -200,49 +211,7 @@ export const Header = () => {
               ×
             </button>
 
-            {activeModal === 'appointment' && (
-              <>
-                <h3 className="header-modal__title">Записаться онлайн</h3>
-                <p className="header-modal__subtitle">
-                  Выберите направление и оставьте контакты — администратор
-                  подтвердит удобное время приема.
-                </p>
-                {submitted ? (
-                  <div className="header-modal__success">
-                    Заявка отправлена! Мы свяжемся с вами в ближайшее время.
-                  </div>
-                ) : (
-                  <form
-                    className="header-modal__form"
-                    onSubmit={(event) => {
-                      event.preventDefault()
-                      setSubmitted(true)
-                    }}
-                  >
-                    <label className="header-modal__field">
-                      <span>Направление</span>
-                      <select defaultValue="diagnostics">
-                        <option value="diagnostics">Диагностика зрения</option>
-                        <option value="consult">Прием врача-офтальмолога</option>
-                        <option value="biometry">Биометрия и подбор оптики</option>
-                        <option value="treatment">Курс лечения</option>
-                      </select>
-                    </label>
-                    <label className="header-modal__field">
-                      <span>Ваше имя</span>
-                      <input type="text" placeholder="Имя" required />
-                    </label>
-                    <label className="header-modal__field">
-                      <span>Телефон</span>
-                      <input type="tel" placeholder="+7 (___) ___-__-__" required />
-                    </label>
-                    <button type="submit" className="header-modal__submit">
-                      Отправить заявку
-                    </button>
-                  </form>
-                )}
-              </>
-            )}
+            {activeModal === 'appointment' && <AppointmentForm />}
 
             {activeModal === 'callback' && (
               <>
@@ -281,34 +250,126 @@ export const Header = () => {
 
             {activeModal === 'account' && (
               <>
-                <h3 className="header-modal__title">Личный кабинет</h3>
-                <p className="header-modal__subtitle">
-                  Войдите, чтобы просматривать результаты исследований,
-                  заключения врачей и историю приемов.
-                </p>
+                <h3 className="login-title">Войдите в аккаунт</h3>
+
                 {submitted ? (
                   <div className="header-modal__success">
-                    Код подтверждения отправлен на указанный номер телефона.
+                    Вход выполнен успешно! Перенаправляем в личный кабинет...
+                  </div>
+                ) : forgotPassword ? (
+                  <div className="login-recovery">
+                    <p className="header-modal__subtitle">
+                      Для восстановления пароля введите номер телефона, и мы
+                      отправим SMS с кодом сброса.
+                    </p>
+                    <form
+                      className="login-form"
+                      onSubmit={(event) => {
+                        event.preventDefault()
+                        setSubmitted(true)
+                      }}
+                    >
+                      <input
+                        type="tel"
+                        className="login-input"
+                        placeholder="Телефон"
+                        aria-label="Телефон"
+                        required
+                      />
+                      <div className="login-actions">
+                        <button type="submit" className="login-submit">
+                          Отправить код
+                        </button>
+                      </div>
+                    </form>
                   </div>
                 ) : (
                   <form
-                    className="header-modal__form"
+                    className="login-form"
                     onSubmit={(event) => {
                       event.preventDefault()
                       setSubmitted(true)
                     }}
                   >
-                    <label className="header-modal__field">
-                      <span>Телефон или e-mail</span>
+                    <input
+                      type="tel"
+                      className="login-input"
+                      placeholder="Телефон"
+                      aria-label="Телефон"
+                      required
+                    />
+
+                    <div className="login-password-wrap">
                       <input
-                        type="text"
-                        placeholder="+7 (___) ___-__-__ или email"
+                        type="password"
+                        className="login-input login-input--password"
+                        placeholder="Пароль"
+                        aria-label="Пароль"
                         required
                       />
-                    </label>
-                    <button type="submit" className="header-modal__submit">
-                      Получить код входа
-                    </button>
+                      <button
+                        type="button"
+                        className="login-forgot"
+                        onClick={() => setForgotPassword(true)}
+                      >
+                        Забыли пароль?
+                      </button>
+                    </div>
+
+                    <div className="login-actions">
+                      <button type="submit" className="login-submit">
+                        Войти
+                      </button>
+                      <button
+                        type="button"
+                        className="login-gosuslugi"
+                        aria-label="Войти через Госуслуги"
+                        onClick={() => setSubmitted(true)}
+                      >
+                        <svg
+                          width="32"
+                          height="32"
+                          viewBox="0 0 36 36"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M18 5L29 11.2V24.8L18 31L7 24.8V11.2L18 5Z"
+                            stroke="#0D4CD3"
+                            strokeWidth="1.6"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M29 18V24.8L18 31L7 24.8V18"
+                            stroke="#EE3F58"
+                            strokeWidth="1.6"
+                            strokeLinejoin="round"
+                          />
+                          <text
+                            x="18"
+                            y="16.5"
+                            textAnchor="middle"
+                            fill="#0D4CD3"
+                            fontSize="6.4"
+                            fontWeight="700"
+                            fontFamily="Montserrat, Arial, sans-serif"
+                          >
+                            гос
+                          </text>
+                          <text
+                            x="18"
+                            y="22.8"
+                            textAnchor="middle"
+                            fill="#EE3F58"
+                            fontSize="5.4"
+                            fontWeight="700"
+                            fontFamily="Montserrat, Arial, sans-serif"
+                          >
+                            услуги
+                          </text>
+                        </svg>
+                      </button>
+                    </div>
                   </form>
                 )}
               </>

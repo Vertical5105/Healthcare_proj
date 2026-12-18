@@ -320,6 +320,130 @@
   line-height: 1.5;
 }
 
+/* Login Modal */
+.header-modal--login {
+  width: min(490px, 100%);
+  padding: 40px 44px;
+  border-radius: 16px;
+}
+
+.header-modal--appointment {
+  width: min(540px, 100%);
+  padding: 36px 38px;
+  border-radius: 10px;
+}
+
+.login-title {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #151e2e;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border: 1px solid #eef1f6;
+  border-radius: 6px;
+  background: #f5f7fb;
+  font-size: 15px;
+  font-weight: 500;
+  color: #151e2e;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.login-input::placeholder {
+  color: #6e7787;
+  font-weight: 500;
+}
+
+.login-input:focus {
+  border-color: #3bbac2;
+  background: #fff;
+}
+
+.login-password-wrap {
+  position: relative;
+}
+
+.login-input--password {
+  padding-right: 136px;
+}
+
+.login-forgot {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  padding: 0 0 1px;
+  border: 0;
+  border-bottom: 1px dashed #1e73a8;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e73a8;
+  cursor: pointer;
+}
+
+.login-forgot:hover {
+  color: #0c5d91;
+  border-bottom-color: #0c5d91;
+}
+
+.login-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.login-submit {
+  flex: 1;
+  height: 52px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #0b5d94 0%, #3bbac2 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.login-submit:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.login-gosuslugi {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #eef1f6;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 6%);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.login-gosuslugi:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgb(15 23 42 / 10%);
+}
+
 @media (max-width: 1024px) {
   .header-hours {
     display: none;

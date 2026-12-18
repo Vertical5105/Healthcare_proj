@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import './MainSideBar.css'
 
 const treatmentItems = [
-  { label: 'Близорукость и дальнозоркость', href: '#cards-section-title' },
-  { label: 'Астигматизм', href: '#cards-section-title' },
-  { label: 'Катаракта и глаукома', href: '#cards-section-title' },
-  { label: 'Заболевания сетчатки', href: '#cards-section-title' },
-  { label: 'Детская офтальмология', href: '#cards-section-title' },
+  { label: 'Каталог всех услуг', to: '/services' },
+  { label: 'Офтальмология', to: '/services' },
+  { label: 'Терапия и кардиология', to: '/services' },
+  { label: 'Неврология и УЗИ', to: '/services' },
+  { label: 'Детская педиатрия', to: '/services' },
 ]
 
 export const MainSideBar = () => {
@@ -65,12 +66,12 @@ export const MainSideBar = () => {
               <ul className="main-nav__dropdown">
                 {treatmentItems.map((item) => (
                   <li key={item.label}>
-                    <a
-                      href={item.href}
+                    <Link
+                      to={item.to}
                       onClick={() => setIsDropdownOpen(false)}
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -78,19 +79,19 @@ export const MainSideBar = () => {
           </li>
 
           <li className="main-nav__item">
-            <a href="#appointment" className="main-nav__link">
+            <NavLink to="/appointment" className="main-nav__link">
               Запись
-            </a>
+            </NavLink>
           </li>
           <li className="main-nav__item">
-            <a href="#doctors" className="main-nav__link">
+            <NavLink to="/doctors" className="main-nav__link">
               Врачи
-            </a>
+            </NavLink>
           </li>
           <li className="main-nav__item">
-            <a href="#about" className="main-nav__link">
+            <NavLink to="/about" className="main-nav__link">
               О клинике
-            </a>
+            </NavLink>
           </li>
           <li className="main-nav__item">
             <a href="#contacts" className="main-nav__link">

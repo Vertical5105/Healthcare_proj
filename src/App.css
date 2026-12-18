@@ -10,6 +10,13 @@
   --font-sans: "Montserrat", "Segoe UI", Arial, sans-serif;
 }
 
+img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
 .upper-header {
   background-color: #f1f3f7;
   width: 100%;

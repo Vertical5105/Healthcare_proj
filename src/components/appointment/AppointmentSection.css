@@ -116,20 +116,37 @@
 }
 
 .appointment-date-input {
-  padding-right: 38px;
+  padding-right: 42px;
 }
 
-.appointment-date-input::-webkit-calendar-picker-indicator {
+.appointment-date-native {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  height: 0;
   opacity: 0;
-  cursor: pointer;
+  pointer-events: none;
 }
 
-.appointment-date-icon {
+.appointment-date-btn {
   position: absolute;
   top: 50%;
-  right: 12px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
   transform: translateY(-50%);
-  pointer-events: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.appointment-date-btn:hover {
+  background: rgb(59 186 194 / 12%);
 }
 
 .appointment-submit {

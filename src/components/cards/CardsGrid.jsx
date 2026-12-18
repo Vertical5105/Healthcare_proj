@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './CardsGrid.css'
 
 function PhoropterIcon() {
@@ -107,7 +108,7 @@ export const CardsGrid = () => {
       </h2>
 
       <div className="cards">
-        <article className="card card--appointment">
+        <Link to="/appointment" className="card card--appointment">
           <div className="card__content">
             <h3 className="card__title">
               Запись на прием врача
@@ -125,9 +126,9 @@ export const CardsGrid = () => {
             alt=""
             aria-hidden="true"
           />
-        </article>
+        </Link>
 
-        <article className="card card--services">
+        <Link to="/services" className="card card--services">
           <div className="card__content">
             <h3 className="card__title">Выбор услуг клиники</h3>
             <p className="card__text">
@@ -141,9 +142,9 @@ export const CardsGrid = () => {
             alt=""
             aria-hidden="true"
           />
-        </article>
+        </Link>
 
-        <article className="card card--diagnostics">
+        <Link to="/services" className="card card--diagnostics">
           <div className="card__content card__content--compact">
             <h3 className="card__title">Диагностика</h3>
             <p className="card__text">
@@ -155,9 +156,9 @@ export const CardsGrid = () => {
             </p>
           </div>
           <PhoropterIcon />
-        </article>
+        </Link>
 
-        <article className="card card--results">
+        <Link to="/services" className="card card--results">
           <div className="card__content card__content--compact">
             <h3 className="card__title">Результаты анализов</h3>
             <p className="card__text">
@@ -166,7 +167,7 @@ export const CardsGrid = () => {
             </p>
           </div>
           <GlassesIcon />
-        </article>
+        </Link>
       </div>
     </section>
   )
