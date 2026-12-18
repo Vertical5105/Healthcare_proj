@@ -1,0 +1,193 @@
+.cards-section {
+  width: min(1380px, calc(100% - 48px));
+  margin: 0 auto 80px;
+}
+
+.grid-title {
+  margin: 68px 0 44px;
+  text-align: center;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.2;
+  color: #111827;
+}
+
+.grid-title span {
+  font-weight: 300;
+}
+
+.grid-title strong {
+  font-weight: 600;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 295px;
+  padding: 36px 40px;
+  border-radius: 6px;
+  overflow: hidden;
+  color: #fff;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgb(13 98 153 / 18%);
+}
+
+.card--appointment {
+  background: #1b7da4;
+}
+
+.card--services {
+  background: #0f6298;
+}
+
+.card--diagnostics {
+  background: #166c94;
+}
+
+.card--results {
+  background: #2ba2b8;
+}
+
+.card__content {
+  position: relative;
+  z-index: 2;
+  max-width: 315px;
+}
+
+.card__content--compact {
+  max-width: 380px;
+}
+
+.card__title {
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.card__text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 92%);
+}
+
+.card__image {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  object-fit: contain;
+  mask-image: linear-gradient(to right, transparent 0%, black 14%, black 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 100%);
+}
+
+.card__image--doctor {
+  right: -8px;
+  height: 245px;
+  width: auto;
+}
+
+.card__image--equipment {
+  right: -6px;
+  bottom: -10px;
+  height: 280px;
+  width: auto;
+}
+
+.card__icon {
+  position: absolute;
+  top: 36px;
+  right: 40px;
+  z-index: 1;
+  color: rgb(255 255 255 / 92%);
+  pointer-events: none;
+}
+
+.card__icon--phoropter {
+  width: 68px;
+  height: 60px;
+}
+
+.card__icon--glasses {
+  top: 44px;
+  width: 88px;
+  height: 40px;
+}
+
+@media (max-width: 960px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-section {
+    width: calc(100% - 32px);
+    margin-bottom: 56px;
+  }
+
+  .grid-title {
+    margin: 44px 0 28px;
+  }
+
+  .card {
+    min-height: 240px;
+    padding: 28px 24px;
+  }
+
+  .card__content {
+    max-width: 100%;
+  }
+
+  .card__title {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .card__image--doctor {
+    height: 155px;
+    right: 4px;
+    opacity: 0.9;
+  }
+
+  .card__image--equipment {
+    height: 185px;
+    right: 4px;
+    opacity: 0.9;
+  }
+
+  .card__icon {
+    top: 24px;
+    right: 20px;
+  }
+
+  .card__icon--phoropter {
+    width: 48px;
+    height: 42px;
+  }
+
+  .card__icon--glasses {
+    top: 28px;
+    width: 64px;
+    height: 30px;
+  }
+}
