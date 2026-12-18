@@ -9,6 +9,7 @@ import { ServiceDetailPage } from './pages/services/ServiceDetailPage'
 import { DoctorsPage } from './pages/doctors/DoctorsPage'
 import { AppointmentPage } from './pages/appointment/AppointmentPage'
 import { AboutPage } from './pages/about/AboutPage'
+import { CabinetPage } from './pages/cabinet/CabinetPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -21,11 +22,14 @@ function ScrollToTop() {
 }
 
 function App() {
+  const { pathname } = useLocation()
+  const isCabinet = pathname.startsWith('/cabinet')
+
   return (
     <>
       <ScrollToTop />
-      <Header />
-      <MainSideBar />
+      {!isCabinet && <Header />}
+      {!isCabinet && <MainSideBar />}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />
@@ -33,9 +37,10 @@ function App() {
         <Route path="/doctors" element={<DoctorsPage />} />
         <Route path="/appointment" element={<AppointmentPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/cabinet" element={<CabinetPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
-      <Footer />
+      {!isCabinet && <Footer />}
     </>
   )
 }

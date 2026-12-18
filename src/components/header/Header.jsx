@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { AppointmentForm } from '../appointment/AppointmentForm'
 import '../appointment/AppointmentSection.css'
 import './Header.css'
@@ -19,6 +19,7 @@ export const Header = () => {
   const [activeModal, setActiveModal] = useState(null) // 'appointment' | 'callback' | 'account' | null
   const [submitted, setSubmitted] = useState(false)
   const [forgotPassword, setForgotPassword] = useState(false)
+  const navigate = useNavigate()
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -288,7 +289,8 @@ export const Header = () => {
                     className="login-form"
                     onSubmit={(event) => {
                       event.preventDefault()
-                      setSubmitted(true)
+                      setActiveModal(null)
+                      navigate('/cabinet')
                     }}
                   >
                     <input
@@ -296,7 +298,6 @@ export const Header = () => {
                       className="login-input"
                       placeholder="Телефон"
                       aria-label="Телефон"
-                      required
                     />
 
                     <div className="login-password-wrap">
@@ -305,7 +306,6 @@ export const Header = () => {
                         className="login-input login-input--password"
                         placeholder="Пароль"
                         aria-label="Пароль"
-                        required
                       />
                       <button
                         type="button"
@@ -324,7 +324,10 @@ export const Header = () => {
                         type="button"
                         className="login-gosuslugi"
                         aria-label="Войти через Госуслуги"
-                        onClick={() => setSubmitted(true)}
+                        onClick={() => {
+                          setActiveModal(null)
+                          navigate('/cabinet')
+                        }}
                       >
                         <svg
                           width="32"
